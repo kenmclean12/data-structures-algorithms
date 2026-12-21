@@ -1,0 +1,38 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     public int val;
+ *     public TreeNode left;
+ *     public TreeNode right;
+ *     public TreeNode(int val=0, TreeNode left=null, TreeNode right=null) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+ 
+public class Solution {
+    public List<List<int>> LevelOrder(TreeNode root) {
+       List<List<int>> result = new();
+       if (root == null) return result;
+
+       Queue<TreeNode> queue = new();
+       queue.Enqueue(root);
+
+       while (queue.Count > 0) {
+         int c = queue.Count;
+         List<int> list = new();
+         for (int i = 0; i < c; i++) {
+            var node = queue.Dequeue();
+            list.Add(node.val);
+            if (node.left is not null) queue.Enqueue(node.left);
+            if (node.right is not null) queue.Enqueue(node.right);
+         }
+
+         result.Add(list);
+       }
+
+       return result;
+    }
+}
